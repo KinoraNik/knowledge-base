@@ -30,7 +30,10 @@
 **Код ответа:** `404 Not Found`
 
 **Пример ответа (JSON):**
+
 ```json
 {
   "message": "not found"
 }
+
+
