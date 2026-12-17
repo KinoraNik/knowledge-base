@@ -7,7 +7,9 @@ nav:
   - База знаний:
      - Главная: index.md
      - Решение проблем: troubleshooting.md
-  - Документация API: api.md
+  - Документация API: 
+     - Примеры запросов: api.md
+     - Swagger UI (OpenAPI): swagger.md
 use_directory_urls: true
 plugins:
   - search
