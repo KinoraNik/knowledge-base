@@ -8,3 +8,6 @@ nav:
   - Решение проблем: troubleshooting.md
   - Документация API: api.md
 use_directory_urls: true
+plugins:
+  - search
+  - swagger-ui-tag
