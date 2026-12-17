@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: API системы «СкладПро»
+  version: 1.0.0
+  description: REST API для управления складскими заказами, остатками и отгрузками.
+
+servers:
+  - url: https://example.com
+    description: Основной сервер API
+
+paths:
+  /orders:
+    post:
+      summary: Создание заказа на отгрузку
+      description: Создаёт новый заказ на сборку и отгрузку товаров со склада.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - warehouse_id
+                - items
+              properties:
+                warehouse_id:
+                  type: integer
+                  example: 12
+                  description: Идентификатор склада отгрузки
+                items:
+                  type: array
+                  description: Список позиций к отгрузке
+                  items:
+                    type: object
+                    required:
+                      - sku
+                      - quantity
+                    properties:
+                      sku:
+                        type: string
+                        example: "ART-4092"
+                        description: Артикул товара (SKU)
+                      quantity:
+                        type: integer
+                        example: 5
+                        description: Количество единиц товара
+                comment:
+                  type: string
+                  example: "Срочная отгрузка до 18:00"
+                  description: Комментарий для кладовщика
+      responses:
+        '201':
+          description: Заказ успешно создан
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id:
+                    type: string
+                    example: "ORD-2026-8812"
+                  status:
+                    type: string
+                    example: "new"
+                  created_at:
+                    type: string
+                    format: date-time
+                    example: "2026-12-17T14:20:00Z"
+        '400':
+          description: Ошибка валидации входных данных
+        '401':
+          description: Неверный или отсутствующий токен авторизации
+        '422':
+          description: Недостаточно товара на выбранном складе
