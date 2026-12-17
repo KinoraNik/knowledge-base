@@ -4,8 +4,9 @@ site_url: https://kinoranik.github.io/knowledge-base/
 theme:
   name: material
 nav:
-  - Главная: index.md
-  - Решение проблем: troubleshooting.md
+  - База знаний:
+   - Главная: index.md
+   - Решение проблем: troubleshooting.md
   - Документация API: api.md
 use_directory_urls: true
 plugins:
