@@ -61,7 +61,7 @@
 
 **URL:** `https://api.frankfurter.dev/v2/rate/usd/cny?date=2024-01-01`
 
-Метод: `GET`
+**Метод:** `GET`
 
 **Параметры:** `date` — дата, на которую нужен курс (в формате YYYY-MM-DD)
 
