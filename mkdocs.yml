@@ -5,8 +5,8 @@ theme:
   name: material
 nav:
   - База знаний:
-   - Главная: index.md
-   - Решение проблем: troubleshooting.md
+     - Главная: index.md
+     - Решение проблем: troubleshooting.md
   - Документация API: api.md
 use_directory_urls: true
 plugins:
